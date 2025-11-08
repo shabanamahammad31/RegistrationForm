@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body
+        {
+            background-color: pink;
+            text-align: center;
+            font-family: Times New Roman;
+        }
+    </style>
+    <title> Registration Form</title>
+</head>
+<body>
+<form id="RegistrationForm" onsubmit="return validateForm()">
+    <h1>
+        Registration Form
+    </h1>
+<label for="name">Full Name</label>
+<input type="text" id="name" required>
+<label for="email">Email</label>
+<input type="email" id="email" required>
+<label for="phone">Phone Number</label>
+<input type="tel" id="phone" required">
+<label for="event">Select Event</label>
+<select id="event" required>
+<option value="">--Select--</option>
+<option value="workshop">Workshop</option>
+<option value="seminar">Seminar</option>
+<option value="conference">Conference</option>
+</select>
+<button type="submit">Register</button>
+</form>
+<script>
+function validateForm() {
+const phone = document.getElementById('phone').value;
+if (!/^\d{10}$/.test(phone)) {
+alert('Invalid phone number');
+return false;
+}
+alert('Registration Successful!');
+return true;
+
+}
+</script>
+</body>
+</html>
